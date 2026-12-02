@@ -53,7 +53,9 @@ button{font-family:inherit;color:var(--ink)}
 body.editing .wrap,body.can-edit .wrap{padding-bottom:120px}
 
 .topbar{display:flex;justify-content:space-between;align-items:flex-start;font-family:"Fredoka",sans-serif;font-weight:600;font-size:12px;letter-spacing:.1em}
-.topbar .mid{font-weight:700;letter-spacing:.24em}
+.topbar .mid{font-weight:700;letter-spacing:.24em;text-align:center}
+.topbar .upd{display:block;margin-top:4px;font-family:"Noto Sans TC",sans-serif;font-weight:500;font-size:11px;letter-spacing:.06em;opacity:.65}
+.topbar .upd:empty{display:none}
 .topbar .right{text-align:right}
 
 .hero{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:18px 34px;margin:26px 0 18px}
@@ -308,16 +310,16 @@ a.row:hover{background:#fff;border-color:var(--ink)}
 }
 </style>
 <!-- 流量統計 -->
-<script defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
-<script data-goatcounter="https://matcha1642.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-keep defer src="https://cloud.umami.is/script.js" data-website-id="cc39f021-8956-483a-baf5-bc1780db1e35"></script>
+<script data-keep>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zfe9jh09al");</script>
+<script data-keep data-goatcounter="https://matcha1642.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <div class="wrap">
 
   <div class="topbar">
     <div>VOL.01<br>#私心推坑</div>
-    <div class="mid">CREATOR NOTEBOOK</div>
+    <div class="mid">CREATOR NOTEBOOK<span class="upd" id="lastUpd"></span></div>
     <div class="right">CAVEDUCK<br>鴨答鴨答 繁中場</div>
   </div>
 
@@ -357,6 +359,20 @@ a.row:hover{background:#fff;border-color:var(--ink)}
 <div class="dock" id="dock"></div>
 <div class="sheet-bg" id="sheetBg"><div class="sheet" id="sheet"></div></div>
 <div class="toast" id="toast"></div>
+
+<!--matcha-home--><a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style data-keep>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script data-keep>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script><script data-keep>
+// 最後更新時間：讀 GitHub Pages 回傳的檔案修改時間，推新版就會自動變
+(function(){
+  var el=document.getElementById('lastUpd'); if(!el) return;
+  var d=new Date(document.lastModified);
+  if(isNaN(d) || Math.abs(Date.now()-d)<5000) return;
+  try{
+    var t=new Intl.DateTimeFormat('zh-TW',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(d);
+    var g=function(k){return (t.find(function(x){return x.type===k})||{}).value||''};
+    el.textContent='最後更新 '+g('year')+'/'+g('month')+'/'+g('day')+' '+g('hour')+':'+g('minute');
+  }catch(e){}
+})();
+</script>
 
 <script id="data" type="application/json">
 {
@@ -749,10 +765,10 @@ let SOURCE = '';
 try {
   // 只留自己的樣式和程式，預覽視窗或擴充功能塞進來的東西一律拿掉
   const doc = new DOMParser().parseFromString('<!doctype html>' + document.documentElement.outerHTML, 'text/html');
-  doc.querySelectorAll('script').forEach(el => { if (el.id !== 'data' && el.id !== 'app') el.remove(); });
-  doc.querySelectorAll('style').forEach(el => { if (el.id !== 'app-style') el.remove(); });
+  doc.querySelectorAll('script').forEach(el => { if (el.id !== 'data' && el.id !== 'app' && !el.hasAttribute('data-keep')) el.remove(); });
+  doc.querySelectorAll('style').forEach(el => { if (el.id !== 'app-style' && !el.hasAttribute('data-keep')) el.remove(); });
   [...doc.documentElement.attributes].forEach(a => { if (a.name !== 'lang') doc.documentElement.removeAttribute(a.name); });
-  ['days','tagbar','hint','board','dock','sheet','toast'].forEach(id => { const el = doc.getElementById(id); if (el) el.innerHTML = ''; });
+  ['days','tagbar','hint','board','dock','sheet','toast','lastUpd'].forEach(id => { const el = doc.getElementById(id); if (el) el.innerHTML = ''; });
   doc.body.removeAttribute('class'); doc.body.removeAttribute('id');
   SOURCE = '<!doctype html>\n' + doc.documentElement.outerHTML;
 } catch (e) {}
@@ -1109,4 +1125,5 @@ $('dock').addEventListener('click', async e => {
 
 viewOrder = shuffle(data.creators);
 render();
-</script><!--matcha-home--><a id="matchaHome" href="/" aria-label="回抹茶屋首頁" style="position:fixed;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;z-index:2147483000;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 9px;border-radius:999px;background:#9BD14B;color:#111;border:2px solid #111;box-shadow:2px 2px 0 #111;font:700 13px/1.2 system-ui,-apple-system,'Noto Sans TC',sans-serif;text-decoration:none;letter-spacing:0;opacity:.92"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="display:block"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="#111"/></svg>抹茶屋</a><style>@media print{#matchaHome{display:none!important}}#matchaHome:hover{opacity:1}</style><script>(function(){var a=document.getElementById("matchaHome");if(!a)return;var V="bottom",H="left";function fit(){a.style[V]="calc(12px + env(safe-area-inset-bottom,0px))";var r=a.getBoundingClientRect(),need=0,W=innerWidth,Ht=innerHeight;var all=document.body.getElementsByTagName("*");for(var i=0;i<all.length;i++){var e=all[i];if(e===a||a.contains(e))continue;var p=getComputedStyle(e).position;if(p!=="fixed"&&p!=="sticky")continue;var q=e.getBoundingClientRect();if(q.width<1||q.height<1||q.height>Ht*0.6)continue;if(q.right<r.left-4||q.left>r.right+4)continue;if(V==="bottom"){if(q.bottom<Ht-160||q.bottom<r.top-4)continue;need=Math.max(need,Ht-q.top+8);}else{if(q.top>160||q.top>r.bottom+4)continue;need=Math.max(need,q.bottom+8);}}if(need>r.height)a.style[V]=Math.max(need,12)+"px";}var t;function later(){clearTimeout(t);t=setTimeout(fit,200);}if(document.readyState==="complete")later();else addEventListener("load",later);addEventListener("resize",later);setTimeout(fit,1500);})();</script></body></html>
+</script>
+</body></html>
